@@ -1,6 +1,18 @@
 {
   "latestApkVersionCode": 1,
-  "latestApkUrl": "https://github.com/Senthur43565/InsiderFlex-Releases/releases/latest",
+  "latestApkVersionName": "1.0.0",
+  "minSupportedVersionCode": 1,
+  "latestApkUrl": "https://github.com/Senthur43565/InsiderFlex-Releases/releases/latest/download/app-release.apk",
+  "latestApkSha256": "B7B5C03CA8ED14B2B279CFD948012AFF9F3FE474AA6527045BE2D4D8ACEBD9C9",
+  "releaseNotes": "Initial v1.0.0 release with uninterrupted playback, 1080p HD video, synced lyrics, Wi-Fi Jam, and offline downloads.",
+  "rolloutPhase": "seed",
+  "adsEnabled": false,
+  "bannerAdsEnabled": true,
+  "inFeedAdsEnabled": true,
+  "activeAdNetwork": "startio",
+  "fallbackAdNetworkId": "yandex",
+  "subscriptionsEnabled": false,
   "isCurrentExtractorBroken": false,
-  "fallbackAdNetworkId": "default_network"
+  "forceAudiusFallback": false,
+  "globalNoticeMessage": ""
 }
