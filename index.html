@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insider Flex — Free Music, 1080p Videos &amp; Synced Lyrics (Android APK)</title>
+  <meta name="description" content="Stream multi-language music &amp; 1080p videos with real-time synced lyrics, Wi-Fi Jam party sync, 10-band equalizer, and offline downloads. Zero audio interruptions." />
+  <meta name="theme-color" content="#0B0D12" />
+
+  <!-- OpenGraph / WhatsApp / Telegram Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Insider Flex — Music, 1080p Video &amp; Live Lyrics" />
+  <meta property="og:description" content="Download the official Android APK (~10 MB). Uninterrupted music, synced lyrics, Wi-Fi Jam, and offline playback." />
+  <meta property="og:url" content="https://senthur43565.github.io/InsiderFlex-Releases/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Insider Flex — Official Android APK" />
+  <meta name="twitter:description" content="Multi-language music &amp; 1080p video streaming with zero audio interruptions." />
+
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #131620;
+      --elevated: #1D2230;
+      --accent: #FF6B4A;
+      --accent-soft: rgba(255, 107, 74, 0.14);
+      --text: #F5F6FA;
+      --muted: #A8B0C2;
+      --dim: #6D7588;
+      --border: rgba(255, 255, 255, 0.08);
+      --ok: #34D399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(255, 107, 74, 0.18), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #6E251A);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(255, 107, 74, 0.25);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(29, 34, 48, 0.65), rgba(19, 22, 32, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.7px;
+      margin-bottom: 12px;
+    }
+
+    .accent { color: var(--accent); }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      padding: 16px 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0B0D12;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(255, 107, 74, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .download-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .download-btn:active { transform: translateY(1px); }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .sha-box {
+      margin: 18px auto 0;
+      max-width: 520px;
+      background: rgba(11, 13, 18, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+
+    .sha-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: var(--elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 34px 0 14px;
+      letter-spacing: -0.2px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .release-notes-box {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .release-notes-box strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--dim);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 14px;
+    }
+
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 15V9M9 18V6M13 15V9M17 19V5M21 13V11" stroke="#0B0D12" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>Insider Flex</span>
+      </div>
+      <div class="pill">
+        <span class="dot"></span>
+        <span id="status-badge">Official Signed APK</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Music, <span class="accent">1080p Videos</span> &amp; Synced Lyrics.</h1>
+      <p class="subtitle">
+        Multi-language streaming built for zero audio interruptions. Switch effortlessly between Song, Video, and live timestamped Lyrics.
+      </p>
+
+      <a
+        id="download-link"
+        class="download-btn"
+        href="https://github.com/Senthur43565/InsiderFlex-Releases/releases/latest/download/app-release.apk"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="#0B0D12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="download-label">Download APK (v1.0.0)</span>
+      </a>
+
+      <div class="meta-row">
+        <span class="meta-chip" id="meta-version">Version 1.0.0</span>
+        <span class="meta-chip" id="meta-size">~10 MB</span>
+        <span class="meta-chip">Android 7.0+</span>
+        <span class="meta-chip">Play Protect Cleared</span>
+      </div>
+
+      <div class="sha-box">
+        <span class="sha-text" id="sha-value">SHA-256: B7B5C03CA8ED14B2B279CFD948012AFF9F3FE474AA6527045BE2D4D8ACEBD9C9</span>
+        <button class="copy-btn" type="button" id="copy-sha">Copy</button>
+      </div>
+
+      <div class="release-notes-box" id="release-notes-box">
+        <strong>What's new in this build</strong>
+        <span id="release-notes-text"></span>
+      </div>
+    </section>
+
+    <h2 class="section-title">How to Install in 20 Seconds</h2>
+    <div class="steps">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Tap Download APK</h3>
+        <p>Your browser downloads the signed <code>app-release.apk</code> (~10 MB) directly from our official release CDN.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Allow Browser Install</h3>
+        <p>Tap the downloaded file. If Android asks, enable <strong>"Allow from this source"</strong> once for Chrome or Files.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Tap Scan / Install</h3>
+        <p>If Google Play Protect prompts for a quick scan, tap <strong>Scan app</strong> — it clears as <em>"This app looks safe"</em>.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Why Listeners Switch to Insider Flex</h2>
+    <div class="features">
+      <div class="card">
+        <h3>Song / Video / Lyrics Sync</h3>
+        <p>Switch between audio, up to 1080p HD video, and live karaoke-style lyrics without losing your timestamp.</p>
+      </div>
+      <div class="card">
+        <h3>Wi-Fi Jam Party Sync</h3>
+        <p>Host or join nearby listening sessions over Wi-Fi with real-time drift-corrected playback.</p>
+      </div>
+      <div class="card">
+        <h3>10-Band EQ &amp; Offline Mode</h3>
+        <p>Fine-tune bass boost, presets, sleep timer, and save tracks locally for offline listening.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>&copy; <span id="year"></span> Insider Flex · Package: com.senthur.music_player</span>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/Senthur43565/InsiderFlex-Releases/releases" target="_blank" rel="noopener">All Releases</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    var copyBtn = document.getElementById("copy-sha");
+    var shaFull = "B7B5C03CA8ED14B2B279CFD948012AFF9F3FE474AA6527045BE2D4D8ACEBD9C9";
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shaFull).then(function () {
+          copyBtn.textContent = "Copied";
+          setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
+        });
+      }
+    });
+
+    // Enhance dynamically from app_config.json + GitHub Releases API (fails gracefully to static defaults)
+    fetch("./app_config.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) {
+        if (!cfg) return;
+        if (cfg.latestApkVersionName) {
+          document.getElementById("meta-version").textContent = "Version " + cfg.latestApkVersionName;
+          document.getElementById("download-label").textContent = "Download APK (v" + cfg.latestApkVersionName + ")";
+        }
+        if (cfg.latestApkUrl && cfg.latestApkUrl.indexOf(".apk") !== -1) {
+          document.getElementById("download-link").href = cfg.latestApkUrl;
+        }
+        if (cfg.latestApkSha256) {
+          shaFull = cfg.latestApkSha256;
+          document.getElementById("sha-value").textContent = "SHA-256: " + cfg.latestApkSha256;
+        }
+        if (cfg.releaseNotes && cfg.releaseNotes.trim().length > 0) {
+          document.getElementById("release-notes-text").textContent = cfg.releaseNotes;
+          document.getElementById("release-notes-box").style.display = "block";
+        }
+      })
+      .catch(function () {});
+
+    fetch("https://api.github.com/repos/Senthur43565/InsiderFlex-Releases/releases/latest")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.assets) return;
+        var apkAsset = rel.assets.find(function (a) { return a.name && a.name.toLowerCase().endsWith(".apk"); });
+        if (apkAsset) {
+          document.getElementById("download-link").href = apkAsset.browser_download_url;
+          var mb = (apkAsset.size / (1024 * 1024)).toFixed(2);
+          document.getElementById("meta-size").textContent = mb + " MB";
+        }
+        if (rel.tag_name) {
+          var cleanVer = rel.tag_name.replace(/^v/i, "");
+          document.getElementById("meta-version").textContent = "Version " + cleanVer;
+          document.getElementById("download-label").textContent = "Download APK (v" + cleanVer + ")";
+        }
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
