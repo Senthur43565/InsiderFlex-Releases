@@ -6,15 +6,19 @@
   <title>Insider Flex — Free Music, 1080p Videos &amp; Synced Lyrics (Android APK)</title>
   <meta name="description" content="Stream multi-language music &amp; 1080p videos with real-time synced lyrics, Wi-Fi Jam party sync, 10-band equalizer, and offline downloads. Zero audio interruptions." />
   <meta name="theme-color" content="#0B0D12" />
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <link rel="apple-touch-icon" href="./app-icon.png" />
 
   <!-- OpenGraph / WhatsApp / Telegram Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Insider Flex — Music, 1080p Video &amp; Live Lyrics" />
-  <meta property="og:description" content="Download the official Android APK (~10 MB). Uninterrupted music, synced lyrics, Wi-Fi Jam, and offline playback." />
+  <meta property="og:description" content="Download the official Android APK (~14 MB). Uninterrupted music, synced lyrics, Wi-Fi Jam, and offline playback." />
   <meta property="og:url" content="https://senthur43565.github.io/InsiderFlex-Releases/" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://senthur43565.github.io/InsiderFlex-Releases/app-icon.png" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Insider Flex — Official Android APK" />
   <meta name="twitter:description" content="Multi-language music &amp; 1080p video streaming with zero audio interruptions." />
+  <meta name="twitter:image" content="https://senthur43565.github.io/InsiderFlex-Releases/app-icon.png" />
 
   <style>
     :root {
@@ -63,13 +67,29 @@
     }
 
     .logo-badge {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), #6E251A);
-      display: grid;
-      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
       box-shadow: 0 8px 24px rgba(255, 107, 74, 0.25);
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      margin: 0 auto 16px;
+      display: block;
+      box-shadow: 0 14px 34px rgba(255, 107, 74, 0.28);
+      border: 1px solid var(--border);
     }
 
     .pill {
@@ -278,10 +298,8 @@
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <div class="logo-badge" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M5 15V9M9 18V6M13 15V9M17 19V5M21 13V11" stroke="#0B0D12" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
+        <div class="logo-badge">
+          <img src="./app-icon.png" alt="Insider Flex app icon" />
         </div>
         <span>Insider Flex</span>
       </div>
@@ -292,6 +310,7 @@
     </header>
 
     <section class="hero">
+      <img class="hero-icon" src="./app-icon.png" alt="Insider Flex" />
       <h1>Music, <span class="accent">1080p Videos</span> &amp; Synced Lyrics.</h1>
       <p class="subtitle">
         Multi-language streaming built for zero audio interruptions. Switch effortlessly between Song, Video, and live timestamped Lyrics.
@@ -305,18 +324,18 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="#0B0D12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span id="download-label">Download APK (v1.0.0)</span>
+        <span id="download-label">Download APK (v1.2.0)</span>
       </a>
 
       <div class="meta-row">
-        <span class="meta-chip" id="meta-version">Version 1.0.0</span>
-        <span class="meta-chip" id="meta-size">~10 MB</span>
+        <span class="meta-chip" id="meta-version">Version 1.2.0</span>
+        <span class="meta-chip" id="meta-size">13.84 MB</span>
         <span class="meta-chip">Android 7.0+</span>
         <span class="meta-chip">Play Protect Cleared</span>
       </div>
 
       <div class="sha-box">
-        <span class="sha-text" id="sha-value">SHA-256: B7B5C03CA8ED14B2B279CFD948012AFF9F3FE474AA6527045BE2D4D8ACEBD9C9</span>
+        <span class="sha-text" id="sha-value">SHA-256: 20804C474017030BAAF8FCBF0AD32D88AEDD69CB843B6FC9F92A7311B5BB021A</span>
         <button class="copy-btn" type="button" id="copy-sha">Copy</button>
       </div>
 
@@ -331,7 +350,7 @@
       <div class="card">
         <div class="step-num">1</div>
         <h3>Tap Download APK</h3>
-        <p>Your browser downloads the signed <code>app-release.apk</code> (~10 MB) directly from our official release CDN.</p>
+        <p>Your browser downloads the signed <code>app-release.apk</code> (~14 MB) directly from our official release CDN.</p>
       </div>
       <div class="card">
         <div class="step-num">2</div>
@@ -391,7 +410,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     var copyBtn = document.getElementById("copy-sha");
-    var shaFull = "B7B5C03CA8ED14B2B279CFD948012AFF9F3FE474AA6527045BE2D4D8ACEBD9C9";
+    var shaFull = "20804C474017030BAAF8FCBF0AD32D88AEDD69CB843B6FC9F92A7311B5BB021A";
     copyBtn.addEventListener("click", function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shaFull).then(function () {
