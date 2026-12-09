@@ -324,18 +324,18 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="#0B0D12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span id="download-label">Download APK (v1.2.0)</span>
+        <span id="download-label">Download APK (v1.4.0)</span>
       </a>
 
       <div class="meta-row">
-        <span class="meta-chip" id="meta-version">Version 1.2.0</span>
-        <span class="meta-chip" id="meta-size">13.84 MB</span>
+        <span class="meta-chip" id="meta-version">Version 1.4.0</span>
+        <span class="meta-chip" id="meta-size">14.31 MB</span>
         <span class="meta-chip">Android 7.0+</span>
         <span class="meta-chip">Play Protect Cleared</span>
       </div>
 
       <div class="sha-box">
-        <span class="sha-text" id="sha-value">SHA-256: 20804C474017030BAAF8FCBF0AD32D88AEDD69CB843B6FC9F92A7311B5BB021A</span>
+        <span class="sha-text" id="sha-value">SHA-256: 30F73BCA3BADB8DA073BA60D8FA56B47DC8ADB11A44DF169F788AC5CFF07DD34</span>
         <button class="copy-btn" type="button" id="copy-sha">Copy</button>
       </div>
 
@@ -378,6 +378,10 @@
         <h3>10-Band EQ &amp; Offline Mode</h3>
         <p>Fine-tune bass boost, presets, sleep timer, and save tracks locally for offline listening.</p>
       </div>
+      <div class="card">
+        <h3>Ringtone Studio &amp; Trimmer</h3>
+        <p>Cut any song with an interactive waveform editor and set it as your phone ringtone in seconds.</p>
+      </div>
     </div>
 
     <h2 class="section-title" id="pricing">Insider Flex Pro (Optional Software Membership)</h2>
@@ -410,7 +414,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     var copyBtn = document.getElementById("copy-sha");
-    var shaFull = "20804C474017030BAAF8FCBF0AD32D88AEDD69CB843B6FC9F92A7311B5BB021A";
+    var shaFull = "30F73BCA3BADB8DA073BA60D8FA56B47DC8ADB11A44DF169F788AC5CFF07DD34";
     copyBtn.addEventListener("click", function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shaFull).then(function () {
