@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Insider Flex — Free Music, 1080p Videos &amp; Synced Lyrics (Android APK)</title>
   <meta name="description" content="Stream multi-language music &amp; 1080p videos with real-time synced lyrics, Wi-Fi Jam party sync, 10-band equalizer, and offline downloads. Zero audio interruptions." />
-  <meta name="theme-color" content="#0B0D12" />
+  <meta name="theme-color" content="#0A0C10" />
   <link rel="icon" type="image/png" href="./app-icon.png" />
   <link rel="apple-touch-icon" href="./app-icon.png" />
 
   <!-- OpenGraph / WhatsApp / Telegram Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Insider Flex — Music, 1080p Video &amp; Live Lyrics" />
-  <meta property="og:description" content="Download the official Android APK (~14 MB). Uninterrupted music, synced lyrics, Wi-Fi Jam, and offline playback." />
+  <meta property="og:description" content="Download the official Android APK (~13 MB). Uninterrupted music, synced lyrics, Wi-Fi Jam, and offline playback." />
   <meta property="og:url" content="https://senthur43565.github.io/InsiderFlex-Releases/" />
   <meta property="og:image" content="https://senthur43565.github.io/InsiderFlex-Releases/app-icon.png" />
   <meta name="twitter:card" content="summary" />
@@ -20,411 +20,627 @@
   <meta name="twitter:description" content="Multi-language music &amp; 1080p video streaming with zero audio interruptions." />
   <meta name="twitter:image" content="https://senthur43565.github.io/InsiderFlex-Releases/app-icon.png" />
 
+  <!-- Fonts load without blocking first paint; system fonts show until then -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media='all'" />
+
   <style>
     :root {
-      --bg: #0B0D12;
-      --surface: #131620;
-      --elevated: #1D2230;
-      --accent: #FF6B4A;
-      --accent-soft: rgba(255, 107, 74, 0.14);
+      --bg: #0A0C10;
+      --bg-2: #0F1219;
+      --surface: #141722;
+      --raised: #1C2030;
+      --coral: #FF5722;
+      --flare: #FF6B35;
+      --ember: #FFB08A;
       --text: #F5F6FA;
       --muted: #A8B0C2;
-      --dim: #6D7588;
-      --border: rgba(255, 255, 255, 0.08);
+      --dim: #858DA3;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
       --ok: #34D399;
+      --display: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 50% -10%, rgba(255, 107, 74, 0.18), transparent 45%), var(--bg);
+      font-family: var(--body);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 28px 18px 56px;
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1100px;
+      background:
+        radial-gradient(circle at 50% -20%, rgba(255, 87, 34, 0.22), transparent 50%),
+        radial-gradient(circle at 82% 38%, rgba(255, 107, 53, 0.09), transparent 30%),
+        linear-gradient(180deg, var(--bg-2), var(--bg));
+      z-index: -1;
+      pointer-events: none;
     }
 
+    h1, h2, h3 { font-family: var(--display); line-height: 1.12; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    svg { display: block; }
+    :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+
+    .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+    /* ---------- Header ---------- */
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 34px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 12, 16, 0.72);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--line);
     }
-
+    .topbar .wrap { display: flex; align-items: center; gap: 16px; min-height: 66px; }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.3px;
+      gap: 10px;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.4px;
+      text-decoration: none;
+      white-space: nowrap;
     }
-
-    .logo-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 8px 24px rgba(255, 107, 74, 0.25);
-    }
-
-    .logo-badge img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .hero-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      margin: 0 auto 16px;
-      display: block;
-      box-shadow: 0 14px 34px rgba(255, 107, 74, 0.28);
-      border: 1px solid var(--border);
-    }
-
+    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 0 24px rgba(255, 87, 34, 0.5); }
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: rgba(52, 211, 153, 0.07);
+      padding: 5px 11px;
       border-radius: 999px;
+      white-space: nowrap;
     }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: blink 2.4s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: 0.4; } }
+    .nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 13.5px; font-weight: 500; }
+    .nav a { text-decoration: none; color: var(--muted); transition: color 0.15s; }
+    .nav a:hover { color: var(--text); }
+    .nav a.nav-cta { color: var(--text); background: var(--raised); border: 1px solid var(--line-strong); padding: 7px 15px; border-radius: 999px; }
+    .nav a.nav-cta:hover { border-color: var(--flare); }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
+    /* ---------- Hero ---------- */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 56px; align-items: center; padding-block: 64px 96px; scroll-margin-top: 80px; }
+    h1 { font-size: clamp(38px, 5.6vw, 66px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; text-wrap: balance; }
+    .glow-text {
+      background: linear-gradient(100deg, var(--coral) 0%, var(--flare) 40%, var(--ember) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-
-    .hero {
-      background: linear-gradient(180deg, rgba(29, 34, 48, 0.65), rgba(19, 22, 32, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    h1 {
-      font-size: clamp(28px, 5vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -0.7px;
-      margin-bottom: 12px;
-    }
-
-    .accent { color: var(--accent); }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 540px;
-      margin: 0 auto 24px;
-    }
+    .subtitle { color: var(--muted); font-size: 17px; max-width: 52ch; margin-top: 22px; }
 
     .download-btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 360px;
-      padding: 16px 24px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #0B0D12;
+      gap: 11px;
+      margin-top: 32px;
+      min-width: 300px;
+      padding: 18px 32px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--flare), var(--coral));
+      color: #0A0C10;
+      font-family: var(--display);
       font-weight: 800;
-      font-size: 16px;
+      font-size: 16.5px;
       text-decoration: none;
-      box-shadow: 0 12px 30px rgba(255, 107, 74, 0.35);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 14px 44px rgba(255, 87, 34, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-
-    .download-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .download-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid var(--flare);
+      opacity: 0;
+      pointer-events: none;
+      animation: pulse 2.8s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.8; transform: scale(1); }
+      70%, 100% { opacity: 0; transform: scale(1.09, 1.3); }
+    }
+    .download-btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 20px 56px rgba(255, 87, 34, 0.62); }
     .download-btn:active { transform: translateY(1px); }
 
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .meta-chip {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; list-style: none; }
+    .meta-row li { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); padding: 4px 11px; border-radius: 8px; }
 
     .sha-box {
-      margin: 18px auto 0;
-      max-width: 520px;
-      background: rgba(11, 13, 18, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      margin-top: 20px;
+      max-width: 580px;
+      background: rgba(20, 23, 34, 0.7);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 12px 12px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 11.5px;
-      color: var(--dim);
+      gap: 14px;
     }
+    .sha-body { min-width: 0; flex: 1; }
+    .sha-hint { font-size: 12px; color: var(--dim); }
+    .sha-text { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; user-select: all; }
+    .copy-btn { flex-shrink: 0; min-width: 72px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 12px; font-size: 12px; font-weight: 600; transition: border-color 0.15s; }
+    .copy-btn:hover { border-color: var(--flare); }
 
-    .sha-text {
+    .release-notes-box { display: none; margin-top: 14px; max-width: 540px; border-left: 2px solid var(--flare); padding-left: 14px; font-size: 13px; color: var(--muted); }
+    .release-notes-box strong { display: block; color: var(--text); }
+
+    /* ---------- Phone preview ---------- */
+    .preview { justify-self: center; width: 100%; max-width: 318px; }
+    .phone {
+      position: relative;
+      border-radius: 48px;
+      padding: 10px;
+      background: linear-gradient(150deg, #4A4F61, #14161E 28%, #0B0C11 70%, #3A3E4E);
+      box-shadow: 0 0 0 1px #000, 0 50px 90px rgba(0, 0, 0, 0.65), 0 0 110px rgba(255, 87, 34, 0.24);
+    }
+    .phone::before, .phone::after { content: ""; position: absolute; right: -3px; width: 3px; border-radius: 0 3px 3px 0; background: #343846; }
+    .phone::before { top: 128px; height: 62px; }
+    .phone::after { top: 204px; height: 40px; }
+    .screen { border-radius: 39px; overflow: hidden; background: linear-gradient(180deg, #1D1512, #0B0C11 46%); padding: 12px 16px 22px; }
+    .camera { width: 11px; height: 11px; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 3px #11131a; margin: 0 auto 16px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
+    .tab { border: 0; background: none; border-radius: 9px; padding: 6px 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .tab[aria-selected="true"] { background: var(--flare); color: #0A0C10; }
+
+    .stage { height: 270px; margin-top: 16px; }
+    .pane { height: 100%; }
+    .pane[hidden] { display: none; }
+
+    .art {
+      width: 236px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      margin: 14px auto 0;
+      border-radius: 22px;
+      position: relative;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: linear-gradient(180deg, #2A1030 0%, #8E2A2A 48%, #FF6B35 68%, #12090D 68.5%);
+      box-shadow: 0 22px 40px rgba(255, 87, 34, 0.28);
     }
+    .art::before { content: ""; position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; left: 27%; top: 30%; background: linear-gradient(#FFE0B8, #FF7A3D); clip-path: inset(0 0 17% 0); }
+    .art::after { content: ""; position: absolute; inset: 70% 0 0 0; background: repeating-linear-gradient(180deg, transparent 0 7px, rgba(255, 138, 80, 0.45) 7px 9px); clip-path: polygon(36% 0, 64% 0, 88% 100%, 12% 100%); }
 
-    .copy-btn {
-      flex-shrink: 0;
-      background: var(--elevated);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .video { position: relative; margin-top: 44px; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #0D1030, #5A1F45 55%, #FF6B35 74%, #0C0A10 74.5%); }
+    .video-scroll { position: absolute; bottom: 24%; left: 0; width: 200%; height: 34%; background: #0C0A10; clip-path: polygon(0 100%, 0 70%, 7% 30%, 13% 75%, 21% 10%, 30% 80%, 37% 50%, 44% 85%, 50% 70%, 57% 30%, 63% 75%, 71% 10%, 80% 80%, 87% 50%, 94% 85%, 100% 70%, 100% 100%); animation: drift 14s linear infinite; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+    .is-paused .video-scroll { animation-play-state: paused; }
+    .hd { position: absolute; top: 9px; right: 9px; font-size: 11px; font-weight: 600; background: rgba(0, 0, 0, 0.6); border-radius: 6px; padding: 2px 7px; }
 
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 34px 0 14px;
-      letter-spacing: -0.2px;
-    }
+    .lyrics { list-style: none; display: flex; flex-direction: column; justify-content: center; gap: 13px; height: 100%; }
+    .lyrics li { font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.3; color: #565C6E; transition: color 0.25s, transform 0.25s; transform-origin: left center; }
+    .lyrics li.on { color: var(--text); transform: scale(1.06); }
 
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
+    .track { margin-top: 14px; }
+    .track b { display: block; font-family: var(--display); font-size: 17px; line-height: 1.3; }
+    .track span { font-size: 12.5px; color: var(--dim); }
+
+    .wave { position: relative; height: 40px; margin-top: 10px; }
+    .wave-bars { display: flex; align-items: center; gap: 2px; height: 100%; }
+    .wave-bars i { flex: 1; border-radius: 2px; background: rgba(255, 255, 255, 0.17); }
+    .wave-bars i.on { background: var(--flare); }
+    .wave input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .wave:focus-within { outline: 2px solid var(--ember); outline-offset: 3px; }
+    .times { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .play { display: grid; place-items: center; width: 52px; height: 52px; margin: 6px auto 0; border-radius: 50%; border: 0; background: var(--text); color: #0A0C10; }
+    .preview-note { text-align: center; font-size: 13px; color: var(--dim); margin-top: 18px; }
+
+    /* ---------- Sections ---------- */
+    section.block { padding-block: 72px; scroll-margin-top: 60px; }
+    .block h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+    .lede { color: var(--muted); margin-top: 10px; max-width: 56ch; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      background: linear-gradient(180deg, rgba(28, 32, 48, 0.62), rgba(20, 23, 34, 0.86));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
     }
 
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .card h3 {
-      font-size: 14.5px;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .release-notes-box {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-align: left;
-      font-size: 13px;
-      color: var(--muted);
-      display: none;
-    }
-
-    .release-notes-box strong { color: var(--text); display: block; margin-bottom: 4px; }
-
-    footer {
-      margin-top: 44px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+    .feature {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 12.5px;
-      color: var(--dim);
+      flex-direction: column;
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.18s ease-out, border-color 0.2s;
+    }
+    .feature::before { content: ""; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 107, 53, 0.16), transparent 70%); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+    .feature:hover { border-color: rgba(255, 107, 53, 0.4); }
+    .feature:hover::before { opacity: 1; }
+    .icon { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: var(--ember); background: rgba(255, 87, 34, 0.13); border: 1px solid rgba(255, 107, 53, 0.28); box-shadow: 0 0 28px rgba(255, 87, 34, 0.35); }
+    .icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .feature h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-top: 20px; }
+    .feature p { color: var(--muted); font-size: 14.5px; margin-top: 8px; max-width: 46ch; }
+    .demo { margin-top: auto; padding-top: 24px; height: 82px; display: flex; align-items: flex-end; }
+
+    .modes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modes span { font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); }
+    .modes span:first-child { border-color: var(--flare); color: var(--ember); }
+
+    .link-line { display: flex; align-items: center; width: 100%; max-width: 300px; height: 44px; }
+    .node { width: 28px; height: 44px; border-radius: 7px; border: 2px solid var(--line-strong); flex-shrink: 0; }
+    .node.host { border-color: var(--flare); box-shadow: 0 0 20px rgba(255, 87, 34, 0.5); }
+    .wire { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--flare) 0 6px, transparent 6px 12px); opacity: 0.65; }
+
+    .eq { display: flex; align-items: flex-end; gap: 9px; height: 56px; }
+    .eq i { width: 9px; border-radius: 4px; background: linear-gradient(180deg, var(--ember), var(--coral)); }
+
+    .trim { position: relative; display: flex; align-items: center; gap: 3px; width: 100%; max-width: 320px; height: 52px; }
+    .trim i { flex: 1; border-radius: 2px; background: rgba(255, 255, 255, 0.18); }
+    .trim-window { position: absolute; top: 0; bottom: 0; left: 26%; width: 42%; border: 2px solid var(--flare); border-inline-width: 7px; border-radius: 9px; background: rgba(255, 87, 34, 0.13); }
+
+    /* Install */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; list-style: none; }
+    .step { padding: 14px 22px 26px; }
+    .shot { height: 158px; margin-inline: -8px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .sheet { width: 100%; max-width: 232px; background: var(--raised); border-radius: 14px; padding: 13px 14px; font-size: 12px; line-height: 1.45; }
+    .sheet b { display: block; font-size: 12.5px; }
+    .sheet span { color: var(--dim); }
+    .progress { height: 4px; border-radius: 4px; margin-top: 10px; background: linear-gradient(90deg, var(--flare) 78%, var(--line-strong) 78%); }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+    .switch { flex-shrink: 0; width: 36px; height: 20px; border-radius: 999px; background: var(--flare); position: relative; }
+    .switch::after { content: ""; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+    .sheet .fake-btn { display: inline-block; margin-top: 10px; padding: 5px 13px; border-radius: 999px; background: var(--flare); color: #0A0C10; font-weight: 600; }
+    .step-head { display: flex; align-items: center; gap: 11px; margin-top: 22px; }
+    .step-num { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: rgba(255, 87, 34, 0.15); color: var(--ember); font-family: var(--display); font-weight: 800; font-size: 13px; }
+    .step h3 { font-size: 17px; letter-spacing: -0.01em; }
+    .step p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+    .step code { font-size: 0.9em; overflow-wrap: anywhere; }
+
+    /* Pricing */
+    .pricing-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 22px; }
+    .toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+    .toggle button { border: 0; background: none; padding: 8px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .toggle button[aria-pressed="true"] { background: var(--text); color: #0A0C10; }
+    .pro { display: grid; grid-template-columns: 1fr 1fr 1.1fr; margin-top: 32px; overflow: hidden; }
+    .plan, .perks { padding: 30px; }
+    .plan { border-right: 1px solid var(--line); }
+    .plan.best { background: radial-gradient(circle at 50% 0, rgba(255, 87, 34, 0.2), transparent 70%); }
+    .plan h3 { font-size: 15px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 26px; }
+    .save { font-family: var(--body); font-size: 11.5px; font-weight: 600; color: #0A0C10; background: var(--flare); padding: 2px 9px; border-radius: 999px; }
+    .price { font-family: var(--display); font-weight: 800; font-size: 48px; letter-spacing: -0.04em; line-height: 1.1; margin-top: 18px; }
+    .term { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+    .perks ul { list-style: none; display: grid; gap: 10px; font-size: 14px; }
+    .perks li { display: flex; gap: 10px; }
+    .perks li::before { content: ""; flex-shrink: 0; width: 5px; height: 10px; margin: 5px 4px 0 3px; border: solid var(--flare); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .pro-note { font-size: 13px; color: var(--dim); margin-top: 16px; max-width: 80ch; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); margin-top: 40px; padding-block: 36px 44px; font-size: 13px; color: var(--dim); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+    .foot strong { display: block; color: var(--text); font-family: var(--display); font-size: 15px; }
+    .foot code { font-size: 12px; overflow-wrap: anywhere; }
+    .foot nav { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px 22px; }
+    .foot nav a { color: var(--muted); text-decoration: none; }
+    .foot nav a:hover { color: var(--text); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: minmax(0, 1fr); text-align: center; padding-block: 44px 56px; gap: 56px; }
+      .subtitle, .sha-box, .release-notes-box { margin-inline: auto; }
+      .meta-row { justify-content: center; }
+      .sha-box, .release-notes-box { text-align: left; }
+      .steps { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; }
+      .pro { grid-template-columns: 1fr 1fr; }
+      .perks { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+      .plan.best { border-right: 0; }
+    }
+    @media (max-width: 720px) {
+      .nav a:not(.nav-cta) { display: none; }
+      .features { grid-template-columns: minmax(0, 1fr); }
+      section.block { padding-block: 52px; }
+    }
+    @media (max-width: 520px) {
+      .topbar .wrap { flex-wrap: wrap; gap: 0 10px; padding-block: 10px; }
+      .brand { order: 1; }
+      .nav { order: 2; }
+      .pill { order: 3; margin-top: 8px; }
+      .topbar { position: static; }
+      .download-btn { width: 100%; min-width: 0; padding-inline: 18px; }
+      .pro { grid-template-columns: minmax(0, 1fr); }
+      .plan { border-right: 0; border-bottom: 1px solid var(--line); }
+      .perks { border-top: 0; }
     }
 
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 14px;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-
-    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo-badge">
-          <img src="./app-icon.png" alt="Insider Flex app icon" />
-        </div>
-        <span>Insider Flex</span>
-      </div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#download">
+        <img src="./app-icon.png" alt="" width="36" height="36" />
+        Insider Flex
+      </a>
       <div class="pill">
-        <span class="dot"></span>
+        <span class="dot" aria-hidden="true"></span>
         <span id="status-badge">Official Signed APK</span>
       </div>
-    </header>
+      <nav class="nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#pricing">Pro</a>
+        <a class="nav-cta" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="hero">
-      <img class="hero-icon" src="./app-icon.png" alt="Insider Flex" />
-      <h1>Music, <span class="accent">1080p Videos</span> &amp; Synced Lyrics.</h1>
-      <p class="subtitle">
-        Multi-language streaming built for zero audio interruptions. Switch effortlessly between Song, Video, and live timestamped Lyrics.
-      </p>
+  <main>
+    <div class="wrap hero" id="download">
+      <div>
+        <h1>Music, <span class="glow-text">1080p HD Video &amp; Synced Karaoke Lyrics.</span></h1>
+        <p class="subtitle">
+          Multi-language streaming for Android, with no audio ads or pop-ups. Move between Song, Video and live Lyrics without losing your place.
+        </p>
 
-      <a
-        id="download-link"
-        class="download-btn"
-        href="https://github.com/Senthur43565/InsiderFlex-Releases/releases/latest/download/app-release.apk"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="#0B0D12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span id="download-label">Download APK (v1.4.2)</span>
-      </a>
+        <a id="download-link" class="download-btn" href="https://github.com/Senthur43565/InsiderFlex-Releases/releases/latest/download/app-release.apk">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="download-label">Download APK (v1.5.0)</span>
+        </a>
 
-      <div class="meta-row">
-        <span class="meta-chip" id="meta-version">Version 1.4.2</span>
-        <span class="meta-chip" id="meta-size">14.32 MB</span>
-        <span class="meta-chip">Android 7.0+</span>
-        <span class="meta-chip">Play Protect Cleared</span>
+        <ul class="meta-row">
+          <li id="meta-version">Version 1.5.0</li>
+          <li id="meta-size">12.90 MB</li>
+          <li>Play Protect Cleared</li>
+          <li>Android 7.0+</li>
+        </ul>
+
+        <div class="sha-box">
+          <div class="sha-body">
+            <p class="sha-hint">Check your download against this fingerprint</p>
+            <span class="sha-text" id="sha-value">SHA-256: 228E5F35F0A5BBD6F4D79D8A690537A994BF6E02B0964A4AD9E43AE33D7A3350</span>
+          </div>
+          <button class="copy-btn" type="button" id="copy-sha" aria-live="polite">Copy</button>
+        </div>
+
+        <div class="release-notes-box" id="release-notes-box">
+          <strong>What's new in this build</strong>
+          <span id="release-notes-text"></span>
+        </div>
       </div>
 
-      <div class="sha-box">
-        <span class="sha-text" id="sha-value">SHA-256: F9604001F226AF17CA3E4DFFB8821CA47E24B7281F00F9FBAACA12D961610AB5</span>
-        <button class="copy-btn" type="button" id="copy-sha">Copy</button>
-      </div>
+      <!-- Illustrative player: original demo track and lyrics, no audio -->
+      <div class="preview" id="player">
+        <div class="phone">
+          <div class="screen">
+            <div class="camera" aria-hidden="true"></div>
 
-      <div class="release-notes-box" id="release-notes-box">
-        <strong>What's new in this build</strong>
-        <span id="release-notes-text"></span>
+            <div class="tabs" role="tablist" aria-label="Playback mode">
+              <button class="tab" type="button" role="tab" id="tab-song" aria-controls="pane-song" aria-selected="true">Song</button>
+              <button class="tab" type="button" role="tab" id="tab-video" aria-controls="pane-video" aria-selected="false" tabindex="-1">Video</button>
+              <button class="tab" type="button" role="tab" id="tab-lyrics" aria-controls="pane-lyrics" aria-selected="false" tabindex="-1">Lyrics</button>
+            </div>
+
+            <div class="stage">
+              <div class="pane" role="tabpanel" id="pane-song" aria-labelledby="tab-song">
+                <div class="art" role="img" aria-label="Sample album art: sunset over a road"></div>
+              </div>
+              <div class="pane" role="tabpanel" id="pane-video" aria-labelledby="tab-video" hidden>
+                <div class="video" role="img" aria-label="Sample music video frame">
+                  <div class="video-scroll"></div>
+                  <span class="hd">1080p</span>
+                </div>
+              </div>
+              <div class="pane" role="tabpanel" id="pane-lyrics" aria-labelledby="tab-lyrics" hidden>
+                <ol class="lyrics">
+                  <li data-at="0">City lights are waking</li>
+                  <li data-at="28">Windows rolling down</li>
+                  <li data-at="46">Every mile we're taking</li>
+                  <li data-at="62">Turns the quiet into sound</li>
+                  <li data-at="84">Stay until the morning</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="track">
+              <b>Night Drive</b>
+              <span>Demo track</span>
+            </div>
+
+            <div class="wave">
+              <div class="wave-bars" id="wave-bars" aria-hidden="true"></div>
+              <input type="range" id="seek" min="0" max="100" step="1" value="46" aria-label="Seek in demo track" />
+            </div>
+            <div class="times"><span id="time-now">0:46</span><span>1:40</span></div>
+
+            <button class="play" type="button" id="play-btn" aria-label="Pause demo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="play-icon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="preview-note">Try the tabs. The timestamp keeps going.</p>
+      </div>
+    </div>
+
+    <section class="block" id="features">
+      <div class="wrap">
+        <h2>One player for how you actually listen</h2>
+        <div class="features">
+          <article class="card feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div>
+            <h3>Song, 1080p HD Video and synced Lyrics</h3>
+            <p>Switch modes instantly. Playback stays at the same timestamp, and lyrics follow along karaoke-style.</p>
+            <div class="demo" aria-hidden="true"><div class="modes"><span>Song</span><span>Video</span><span>Lyrics</span></div></div>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0119 0M6 12.8a9 9 0 0112 0M9.4 16.4a4 4 0 015.2 0"/><path d="M12 20h.01"/></svg></div>
+            <h3>Wi-Fi Jam party sync</h3>
+            <p>Host or join a listening session on the same Wi-Fi. Every phone plays together, with drift corrected in real time.</p>
+            <div class="demo" aria-hidden="true"><div class="link-line"><span class="node"></span><span class="wire"></span><span class="node host"></span><span class="wire"></span><span class="node"></span></div></div>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4v6M5 14v6M12 4v10M12 18v2M19 4v2M19 10v10M3 12h4M10 16h4M17 8h4"/></svg></div>
+            <h3>10-band EQ and offline downloads</h3>
+            <p>Shape the sound with bass boost and presets, set a sleep timer, and keep tracks in your offline library.</p>
+            <div class="demo" aria-hidden="true">
+              <div class="eq"><i style="height:62%"></i><i style="height:88%"></i><i style="height:76%"></i><i style="height:52%"></i><i style="height:38%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:84%"></i><i style="height:66%"></i></div>
+            </div>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.8L20 18M8.5 15.2L20 6"/></svg></div>
+            <h3>Ringtone Studio and waveform trimmer</h3>
+            <p>Drag the handles over the part you love, then set it as your ringtone in seconds.</p>
+            <div class="demo" aria-hidden="true">
+              <div class="trim"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:75%"></i><i style="height:45%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:25%"></i><i style="height:45%"></i><i style="height:20%"></i><span class="trim-window"></span></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <h2 class="section-title">How to Install in 20 Seconds</h2>
-    <div class="steps">
-      <div class="card">
-        <div class="step-num">1</div>
-        <h3>Tap Download APK</h3>
-        <p>Your browser downloads the signed <code>app-release.apk</code> (~14 MB) directly from our official release CDN.</p>
+    <section class="block" id="install">
+      <div class="wrap">
+        <h2>Install in 20 seconds</h2>
+        <p class="lede">Android asks a couple of questions when an app comes from a browser. Here is what you'll see; wording varies a little by phone.</p>
+        <ol class="steps">
+          <li class="card step">
+            <div class="shot" aria-hidden="true">
+              <div class="sheet"><b>app-release.apk</b><span>Downloading from GitHub Releases</span><div class="progress"></div></div>
+            </div>
+            <div class="step-head"><span class="step-num">1</span><h3>Download the APK</h3></div>
+            <p>Tap the download button. Your browser saves the signed <code>app-release.apk</code> (about 13 MB) from the official GitHub release.</p>
+          </li>
+          <li class="card step">
+            <div class="shot" aria-hidden="true">
+              <div class="sheet"><b>Install unknown apps</b><div class="switch-row"><span>Allow from this source</span><i class="switch"></i></div></div>
+            </div>
+            <div class="step-head"><span class="step-num">2</span><h3>Allow your browser</h3></div>
+            <p>Open the file. If Android asks, turn on <strong>Allow from this source</strong> for Chrome or Files. You can switch it off again afterwards.</p>
+          </li>
+          <li class="card step">
+            <div class="shot" aria-hidden="true">
+              <div class="sheet"><b>Play Protect</b><span>Scan this app before installing?</span><br /><span class="fake-btn">Scan app</span></div>
+            </div>
+            <div class="step-head"><span class="step-num">3</span><h3>Scan, then install</h3></div>
+            <p>If Google Play Protect offers a scan, tap <strong>Scan app</strong>. Install once it reports that the app looks safe.</p>
+          </li>
+        </ol>
       </div>
-      <div class="card">
-        <div class="step-num">2</div>
-        <h3>Allow Browser Install</h3>
-        <p>Tap the downloaded file. If Android asks, enable <strong>"Allow from this source"</strong> once for Chrome or Files.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">3</div>
-        <h3>Tap Scan / Install</h3>
-        <p>If Google Play Protect prompts for a quick scan, tap <strong>Scan app</strong> — it clears as <em>"This app looks safe"</em>.</p>
-      </div>
-    </div>
+    </section>
 
-    <h2 class="section-title">Why Listeners Switch to Insider Flex</h2>
-    <div class="features">
-      <div class="card">
-        <h3>Song / Video / Lyrics Sync</h3>
-        <p>Switch between audio, up to 1080p HD video, and live karaoke-style lyrics without losing your timestamp.</p>
-      </div>
-      <div class="card">
-        <h3>Wi-Fi Jam Party Sync</h3>
-        <p>Host or join nearby listening sessions over Wi-Fi with real-time drift-corrected playback.</p>
-      </div>
-      <div class="card">
-        <h3>10-Band EQ &amp; Offline Mode</h3>
-        <p>Fine-tune bass boost, presets, sleep timer, and save tracks locally for offline listening.</p>
-      </div>
-      <div class="card">
-        <h3>Ringtone Studio &amp; Trimmer</h3>
-        <p>Cut any song with an interactive waveform editor and set it as your phone ringtone in seconds.</p>
-      </div>
-    </div>
+    <section class="block" id="pricing">
+      <div class="wrap">
+        <div class="pricing-head">
+          <div>
+            <h2>Insider Flex Pro</h2>
+            <p class="lede">An optional software membership. The app is free to download and use.</p>
+          </div>
+          <div class="toggle" role="group" aria-label="Currency">
+            <button type="button" data-currency="inr" aria-pressed="true">INR ₹</button>
+            <button type="button" data-currency="usd" aria-pressed="false">USD $</button>
+          </div>
+        </div>
 
-    <h2 class="section-title" id="pricing">Insider Flex Pro (Optional Software Membership)</h2>
-    <div class="steps">
-      <div class="card">
-        <div class="step-num">₹</div>
-        <h3>India UPI Pass — ₹25 / month or ₹200 / year</h3>
-        <p>Removes banner &amp; feed ads, unlocks unlimited offline storage slots, cloud library sync, and early feature access.</p>
+        <div class="card pro">
+          <div class="plan">
+            <h3 id="plan-month-name">India UPI Pass, monthly</h3>
+            <p class="price" id="price-month">₹25</p>
+            <p class="term" id="term-month">per month (30 days)</p>
+          </div>
+          <div class="plan best">
+            <h3><span id="plan-year-name">India UPI Pass, yearly</span> <span class="save" id="save-badge">Save ₹100</span></h3>
+            <p class="price" id="price-year">₹200</p>
+            <p class="term" id="term-year">per year (365 days)</p>
+          </div>
+          <div class="perks">
+            <ul>
+              <li>Removes banner and feed ads</li>
+              <li>Unlimited offline storage slots</li>
+              <li>Cloud library sync</li>
+              <li>Early access to new features</li>
+            </ul>
+          </div>
+        </div>
+        <p class="pro-note" id="pro-note">One-time UPI passes do not auto-renew. Outside India, Global Pro is $0.99 a month or $7.99 a year.</p>
+        <p class="pro-note">Pro is a digital upgrade that activates inside the Insider Flex app. Nothing is shipped. See the <a href="./terms.html">Terms</a> and <a href="./refund.html">Refund Policy</a>.</p>
       </div>
-      <div class="card">
-        <div class="step-num">$</div>
-        <h3>Global Pro — $0.99 / month or $7.99 / year</h3>
-        <p>Instant electronic activation inside the Insider Flex app with zero physical shipping. Cancel anytime.</p>
-      </div>
-    </div>
+    </section>
+  </main>
 
-    <footer>
-      <span>&copy; <span id="year"></span> Insider Flex · Operated by Santhana Senthur Selvan · <code>com.senthur.music_player</code></span>
+  <footer>
+    <div class="wrap foot">
       <div>
+        <strong>Insider Flex</strong>
+        <p>&copy; <span id="year"></span> Operated by Santhana Senthur Selvan</p>
+        <p><code>com.senthur.music_player</code></p>
+      </div>
+      <nav aria-label="Legal and links">
         <a href="./privacy.html">Privacy</a>
         <a href="./terms.html">Terms</a>
         <a href="./refund.html">Refund Policy</a>
         <a href="./contact.html">Contact</a>
-        <a href="https://github.com/Senthur43565/InsiderFlex-Releases/releases" target="_blank" rel="noopener">Releases</a>
-      </div>
-    </footer>
-  </div>
+        <a href="https://github.com/Senthur43565/InsiderFlex-Releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    /* ---------- Copy SHA-256 ---------- */
     var copyBtn = document.getElementById("copy-sha");
-    var shaFull = "F9604001F226AF17CA3E4DFFB8821CA47E24B7281F00F9FBAACA12D961610AB5";
+    var shaFull = "228E5F35F0A5BBD6F4D79D8A690537A994BF6E02B0964A4AD9E43AE33D7A3350";
+
+    function flashCopy(label) {
+      copyBtn.textContent = label;
+      setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
+    }
+    function selectSha() {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById("sha-value"));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      flashCopy("Selected");
+    }
     copyBtn.addEventListener("click", function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shaFull).then(function () {
-          copyBtn.textContent = "Copied";
-          setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
-        });
+        navigator.clipboard.writeText(shaFull).then(function () { flashCopy("Copied"); }, selectSha);
+      } else {
+        selectSha();
       }
     });
 
-    // Enhance dynamically from app_config.json + GitHub Releases API (fails gracefully to static defaults)
+    /* ---------- Release info: app_config.json + GitHub Releases API ---------- */
+    // Fails gracefully to the static defaults above
     fetch("./app_config.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (cfg) {
@@ -464,6 +680,130 @@
         }
       })
       .catch(function () {});
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Player preview ---------- */
+    (function () {
+      var DURATION = 100;
+      var player = document.getElementById("player");
+      var seek = document.getElementById("seek");
+      var timeNow = document.getElementById("time-now");
+      var playBtn = document.getElementById("play-btn");
+      var icon = document.getElementById("play-icon");
+      var tabs = Array.prototype.slice.call(player.querySelectorAll("[role=tab]"));
+      var lines = player.querySelectorAll(".lyrics li");
+      var waveBox = document.getElementById("wave-bars");
+      var bars = [];
+      var position = 46;
+      var playing = !reduceMotion;
+
+      for (var i = 0; i < 46; i++) {
+        var bar = document.createElement("i");
+        bar.style.height = (22 + Math.abs(Math.sin(i * 0.7) * 48 + Math.sin(i * 1.9) * 30)) + "%";
+        waveBox.appendChild(bar);
+        bars.push(bar);
+      }
+
+      function render() {
+        var whole = Math.floor(position);
+        timeNow.textContent = Math.floor(whole / 60) + ":" + ("0" + (whole % 60)).slice(-2);
+        seek.value = whole;
+        bars.forEach(function (b, n) { b.classList.toggle("on", n / bars.length < position / DURATION); });
+        var current = 0;
+        lines.forEach(function (li, n) { if (position >= Number(li.dataset.at)) current = n; });
+        lines.forEach(function (li, n) { li.classList.toggle("on", n === current); });
+      }
+
+      function setPlaying(state) {
+        playing = state;
+        player.classList.toggle("is-paused", !playing);
+        icon.setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5l11 7-11 7z");
+        playBtn.setAttribute("aria-label", playing ? "Pause demo" : "Play demo");
+      }
+
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.tabIndex = active ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !active;
+        });
+        if (focus) tab.focus();
+      }
+
+      tabs.forEach(function (tab, n) {
+        tab.addEventListener("click", function () { select(tab); });
+        tab.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          select(tabs[(n + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+        });
+      });
+      playBtn.addEventListener("click", function () { setPlaying(!playing); });
+      seek.addEventListener("input", function () { position = Number(seek.value); render(); });
+
+      setInterval(function () {
+        if (!playing || document.hidden) return;
+        position = (position + 0.25) % DURATION;
+        render();
+      }, 250);
+
+      setPlaying(playing);
+      render();
+    })();
+
+    /* ---------- Currency toggle ---------- */
+    (function () {
+      var PLANS = {
+        inr: {
+          name: "India UPI Pass", month: "₹25", year: "₹200", save: "Save ₹100",
+          termMonth: "per month (30 days)", termYear: "per year (365 days)",
+          note: "One-time UPI passes do not auto-renew. Outside India, Global Pro is $0.99 a month or $7.99 a year."
+        },
+        usd: {
+          name: "Global Pro", month: "$0.99", year: "$7.99", save: "Save $3.89",
+          termMonth: "per month", termYear: "per year",
+          note: "Cancel anytime. In India, the UPI Pass is ₹25 a month or ₹200 a year."
+        }
+      };
+      var buttons = document.querySelectorAll("[data-currency]");
+      function set(code) {
+        var p = PLANS[code];
+        var text = {
+          "plan-month-name": p.name + ", monthly", "plan-year-name": p.name + ", yearly",
+          "price-month": p.month, "price-year": p.year, "save-badge": p.save,
+          "term-month": p.termMonth, "term-year": p.termYear, "pro-note": p.note
+        };
+        Object.keys(text).forEach(function (id) { document.getElementById(id).textContent = text[id]; });
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.currency === code)); });
+      }
+      buttons.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.currency); }); });
+
+      // Visitors outside India start on USD
+      var zone = "";
+      try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      if (zone && zone !== "Asia/Kolkata" && zone !== "Asia/Calcutta") set("usd");
+    })();
+
+    /* ---------- Feature card tilt (mouse only) ---------- */
+    if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.querySelectorAll(".feature").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var box = card.getBoundingClientRect();
+          var x = (e.clientX - box.left) / box.width;
+          var y = (e.clientY - box.top) / box.height;
+          card.style.setProperty("--ry", ((x - 0.5) * 5).toFixed(2) + "deg");
+          card.style.setProperty("--rx", ((0.5 - y) * 5).toFixed(2) + "deg");
+          card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.removeProperty("--rx");
+          card.style.removeProperty("--ry");
+        });
+      });
+    }
   </script>
 </body>
 </html>
