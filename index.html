@@ -395,7 +395,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#features">Features</a>
         <a href="#install">Install</a>
-        <a href="#pricing">Pro</a>
+        <!-- <a href="#pricing">Pro</a> -->
         <a class="nav-cta" href="#download">Download</a>
       </nav>
     </div>
@@ -556,6 +556,7 @@
       </div>
     </section>
 
+    <!-- Insider Flex Pro section temporarily commented out
     <section class="block" id="pricing">
       <div class="wrap">
         <div class="pricing-head">
@@ -593,6 +594,7 @@
         <p class="pro-note">Pro is a digital upgrade that activates inside the Insider Flex app. Nothing is shipped. See the <a href="./terms.html">Terms</a> and <a href="./refund.html">Refund Policy</a>.</p>
       </div>
     </section>
+    -->
   </main>
 
   <footer>
@@ -768,6 +770,7 @@
         }
       };
       var buttons = document.querySelectorAll("[data-currency]");
+      if (!buttons.length) return;
       function set(code) {
         var p = PLANS[code];
         var text = {
