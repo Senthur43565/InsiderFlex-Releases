@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://senthur43565.github.io/InsiderFlex-Releases/sitemap.xml

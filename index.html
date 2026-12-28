@@ -4,21 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Insider Flex — Free Music, 1080p Videos &amp; Synced Lyrics (Android APK)</title>
-  <meta name="description" content="Stream multi-language music &amp; 1080p videos with real-time synced lyrics, Wi-Fi Jam party sync, 10-band equalizer, and offline downloads. Zero audio interruptions." />
+  <meta name="description" content="Download Insider Flex, a free Android music player APK with 1080p HD videos, real-time synced karaoke lyrics, Wi-Fi Jam party sync, 10-band equalizer, bass boost, FM radio, offline downloads, and ringtone maker." />
+  <meta name="keywords" content="Insider Flex, free Android music player APK, Wi-Fi synced music jam, equalizer bass boost Android, FM radio app, synced lyrics player, ringtone maker APK" />
   <meta name="theme-color" content="#0A0C10" />
+  <link rel="canonical" href="https://senthur43565.github.io/InsiderFlex-Releases/" />
   <link rel="icon" type="image/png" href="./app-icon.png" />
   <link rel="apple-touch-icon" href="./app-icon.png" />
 
   <!-- OpenGraph / WhatsApp / Telegram Share Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Insider Flex — Music, 1080p Video &amp; Live Lyrics" />
-  <meta property="og:description" content="Download the official Android APK (~13 MB). Uninterrupted music, synced lyrics, Wi-Fi Jam, and offline playback." />
+  <meta property="og:title" content="Insider Flex — Free Android Music Player, Video &amp; Wi-Fi Jam" />
+  <meta property="og:description" content="Download the official signed Android APK. Uninterrupted music, 1080p video, synced lyrics, Wi-Fi Jam, 10-band EQ, FM radio &amp; Ringtone Studio." />
   <meta property="og:url" content="https://senthur43565.github.io/InsiderFlex-Releases/" />
-  <meta property="og:image" content="https://senthur43565.github.io/InsiderFlex-Releases/app-icon.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://senthur43565.github.io/InsiderFlex-Releases/screenshots/01_home_discovery.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Insider Flex — Official Android APK" />
-  <meta name="twitter:description" content="Multi-language music &amp; 1080p video streaming with zero audio interruptions." />
-  <meta name="twitter:image" content="https://senthur43565.github.io/InsiderFlex-Releases/app-icon.png" />
+  <meta name="twitter:description" content="Free Android music player APK with synced Wi-Fi Jam, live lyrics, equalizer, FM radio &amp; Ringtone Studio." />
+  <meta name="twitter:image" content="https://senthur43565.github.io/InsiderFlex-Releases/screenshots/01_home_discovery.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Insider Flex",
+    "operatingSystem": "ANDROID",
+    "applicationCategory": "MusicApplication",
+    "description": "Free Android music player with 1080p video mode, real-time synced lyrics, Wi-Fi Jam party sync, 10-band equalizer, FM radio, offline downloads, and ringtone maker.",
+    "url": "https://senthur43565.github.io/InsiderFlex-Releases/",
+    "downloadUrl": "https://github.com/Senthur43565/InsiderFlex-Releases/releases/latest/download/app-release.apk",
+    "image": "https://senthur43565.github.io/InsiderFlex-Releases/app-icon.png",
+    "softwareVersion": "1.5.1",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 
   <!-- Fonts load without blocking first paint; system fonts show until then -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -348,8 +370,56 @@
     .foot nav a { color: var(--muted); text-decoration: none; }
     .foot nav a:hover { color: var(--text); }
 
+    /* ---------- VirusTotal & Screenshots ---------- */
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .vt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ok);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .vt-link:hover { text-decoration: underline; }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .shot-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 10px;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 13px;
+    }
+    .shot-card figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 920px) {
+      .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-row { justify-content: center; }
       .hero { grid-template-columns: minmax(0, 1fr); text-align: center; padding-block: 44px 56px; gap: 56px; }
       .subtitle, .sha-box, .release-notes-box { margin-inline: auto; }
       .meta-row { justify-content: center; }
@@ -393,6 +463,7 @@
         <span id="status-badge">Official Signed APK</span>
       </div>
       <nav class="nav" aria-label="Main">
+        <a href="#screenshots">Screenshots</a>
         <a href="#features">Features</a>
         <a href="#install">Install</a>
         <!-- <a href="#pricing">Pro</a> -->
@@ -413,12 +484,12 @@
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span id="download-label">Download APK (v1.5.0)</span>
+          <span id="download-label">Download APK (v1.5.1)</span>
         </a>
 
         <ul class="meta-row">
-          <li id="meta-version">Version 1.5.0</li>
-          <li id="meta-size">12.90 MB</li>
+          <li id="meta-version">Version 1.5.1</li>
+          <li id="meta-size">~14 MB</li>
           <li>Play Protect Cleared</li>
           <li>Android 7.0+</li>
         </ul>
@@ -426,9 +497,17 @@
         <div class="sha-box">
           <div class="sha-body">
             <p class="sha-hint">Check your download against this fingerprint</p>
-            <span class="sha-text" id="sha-value">SHA-256: 228E5F35F0A5BBD6F4D79D8A690537A994BF6E02B0964A4AD9E43AE33D7A3350</span>
+            <span class="sha-text" id="sha-value">SHA-256: 46A7999A66E19259609610A8CC62DD44CAD0E0FFD1E384A7C2A34733561E3CFA</span>
           </div>
           <button class="copy-btn" type="button" id="copy-sha" aria-live="polite">Copy</button>
+        </div>
+
+        <div class="trust-row">
+          <a id="vt-link" class="vt-link" href="https://www.virustotal.com/gui/file/46A7999A66E19259609610A8CC62DD44CAD0E0FFD1E384A7C2A34733561E3CFA" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            Verify on VirusTotal
+          </a>
+          <span>Direct signed GitHub release &bull; No pop-ups</span>
         </div>
 
         <div class="release-notes-box" id="release-notes-box">
@@ -489,6 +568,31 @@
         <p class="preview-note">Try the tabs. The timestamp keeps going.</p>
       </div>
     </div>
+
+    <section class="block" id="screenshots">
+      <div class="wrap">
+        <h2>Inside the app</h2>
+        <p class="lede">Real screenshots from the latest signed Android build — clean neumorphic dark UI built for speed.</p>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <img src="./screenshots/01_home_discovery.png" alt="Insider Flex Home Discovery screen" loading="lazy" />
+            <figcaption>Home Discovery</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./screenshots/03_live_lyrics.png" alt="Insider Flex Live Synced Lyrics" loading="lazy" />
+            <figcaption>Live Synced Lyrics</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./screenshots/05_wifi_jam.png" alt="Insider Flex Wi-Fi Jam party sync" loading="lazy" />
+            <figcaption>Wi-Fi Jam Sync</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./screenshots/06_ringtone_studio.png" alt="Insider Flex Ringtone Studio waveform trimmer" loading="lazy" />
+            <figcaption>Ringtone Studio</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
     <section class="block" id="features">
       <div class="wrap">
@@ -619,7 +723,14 @@
 
     /* ---------- Copy SHA-256 ---------- */
     var copyBtn = document.getElementById("copy-sha");
-    var shaFull = "228E5F35F0A5BBD6F4D79D8A690537A994BF6E02B0964A4AD9E43AE33D7A3350";
+    var vtLink = document.getElementById("vt-link");
+    var shaFull = "46A7999A66E19259609610A8CC62DD44CAD0E0FFD1E384A7C2A34733561E3CFA";
+
+    function updateVirusTotal(hash) {
+      if (vtLink && hash) {
+        vtLink.href = "https://www.virustotal.com/gui/file/" + encodeURIComponent(hash.trim());
+      }
+    }
 
     function flashCopy(label) {
       copyBtn.textContent = label;
@@ -657,6 +768,7 @@
         if (cfg.latestApkSha256) {
           shaFull = cfg.latestApkSha256;
           document.getElementById("sha-value").textContent = "SHA-256: " + cfg.latestApkSha256;
+          updateVirusTotal(cfg.latestApkSha256);
         }
         if (cfg.releaseNotes && cfg.releaseNotes.trim().length > 0) {
           document.getElementById("release-notes-text").textContent = cfg.releaseNotes;
